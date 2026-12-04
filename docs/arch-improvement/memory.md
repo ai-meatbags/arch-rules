@@ -14,3 +14,11 @@
 - Cause: conflation of semantic deactivation with identity deletion or successor aliasing.
 - Use next time: preserve every issued ID and last-active full body, explicit status and successor relationships; compare coverage and actual consumers; archive only after approval and verified contract. Structural migration first, semantic changes separately.
 - Evidence: [re-review](../research/rule-review-2026-12-05.md); AP-074 references AP-012, implementation-review skill names AP-010/012/021/028.
+
+
+## 2026-12-05 — Lifecycle-independent catalog tests
+- Context: first version of modular catalog.
+- Symptom: validation fixture fixed active count at 65; simulated archival immediately failed.
+- Cause: first-migration parity assertions conflated with ongoing catalog invariants.
+- Use next time: keep immutable historic inventory parity separate from lifecycle tests; verify against previous revision for identity/archived body retention; run a transition fixture against actual records before claiming readiness.
+- Evidence: 1.0.0 -> 1.0.1, 28/28 published pure checks and 26/26 archive-fixture checks; 68/68 Git blob hashes matched. Native CLI and independent S9 not run.
