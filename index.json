@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "policy": "policy.md",
+  "modules": [
+    {
+      "id": "modularity",
+      "path": "rules/modularity"
+    },
+    {
+      "id": "contracts",
+      "path": "rules/contracts"
+    },
+    {
+      "id": "data",
+      "path": "rules/data"
+    },
+    {
+      "id": "reliability",
+      "path": "rules/reliability"
+    },
+    {
+      "id": "security",
+      "path": "rules/security"
+    },
+    {
+      "id": "operations",
+      "path": "rules/operations"
+    },
+    {
+      "id": "frontend",
+      "path": "rules/frontend"
+    },
+    {
+      "id": "design-system",
+      "path": "rules/design-system"
+    },
+    {
+      "id": "verification",
+      "path": "rules/verification"
+    },
+    {
+      "id": "stack",
+      "path": "rules/stack"
+    },
+    {
+      "id": "reserved",
+      "path": "rules/reserved"
+    }
+  ],
+  "rules": [
+    {
+      "id": "AP-010",
+      "label": "Модульный монолит + Ports & Adapters",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Модульный монолит + Ports & Adapters",
+      "sourceOrder": 0,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "ports",
+        "adapters",
+        "topology"
+      ],
+      "path": "rules/modularity/AP-010.md"
+    },
+    {
+      "id": "AP-011",
+      "label": "Низкая связность и высокая когезия",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Низкая связность и высокая когезия",
+      "sourceOrder": 1,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "cohesion",
+        "coupling"
+      ],
+      "path": "rules/modularity/AP-011.md"
+    },
+    {
+      "id": "AP-012",
+      "label": "Fail-fast и явные контракты ошибок",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Fail-fast и явные контракты ошибок",
+      "sourceOrder": 13,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "validation",
+        "fail-fast",
+        "errors"
+      ],
+      "path": "rules/contracts/AP-012.md"
+    },
+    {
+      "id": "AP-013",
+      "label": "Целостность пользовательских данных",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Целостность пользовательских данных (без фолбэков)",
+      "sourceOrder": 14,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "user-data"
+      ],
+      "facets": [
+        "user-data",
+        "integrity"
+      ],
+      "path": "rules/data/AP-013.md"
+    },
+    {
+      "id": "AP-014",
+      "label": "SOLID и Clean Code на уровне модулей",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "SOLID и Clean Code на уровне модулей",
+      "sourceOrder": 2,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "solid",
+        "dip",
+        "srp"
+      ],
+      "path": "rules/modularity/AP-014.md"
+    },
+    {
+      "id": "AP-015",
+      "label": "DRY, KISS, YAGNI",
+      "priority": "guideline",
+      "minStage": "mvp",
+      "title": "DRY, KISS, YAGNI",
+      "sourceOrder": 3,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "simplicity",
+        "yagni",
+        "dry"
+      ],
+      "path": "rules/modularity/AP-015.md"
+    },
+    {
+      "id": "AP-016",
+      "label": "Доверенная security-граница",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Доверенная security-граница только на authoritative boundary",
+      "sourceOrder": 20,
+      "sourceSection": "Надежность, безопасность, наблюдаемость",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "authorization",
+        "trust-boundary"
+      ],
+      "path": "rules/security/AP-016.md"
+    },
+    {
+      "id": "AP-017",
+      "label": "Минимизация данных и allowlist-экспорт",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Минимизация данных и allowlist-экспорт",
+      "sourceOrder": 15,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "export",
+        "logging"
+      ],
+      "facets": [
+        "privacy",
+        "redaction",
+        "exports"
+      ],
+      "path": "rules/security/AP-017.md"
+    },
+    {
+      "id": "AP-018",
+      "label": "Ясность и одна ответственность",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Ясность и одна ответственность",
+      "sourceOrder": 4,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "clarity",
+        "responsibility"
+      ],
+      "path": "rules/modularity/AP-018.md"
+    },
+    {
+      "id": "AP-019",
+      "label": "Лимиты размера и смысловое дробление",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Лимиты размера и смысловое дробление",
+      "sourceOrder": 5,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "decomposition",
+        "complexity"
+      ],
+      "path": "rules/modularity/AP-019.md"
+    },
+    {
+      "id": "AP-020",
+      "label": "Clean Architecture границы и composition root",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Clean Architecture границы и composition root",
+      "sourceOrder": 6,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "dip",
+        "composition-root",
+        "ports-and-adapters",
+        "boundaries"
+      ],
+      "path": "rules/modularity/AP-020.md"
+    },
+    {
+      "id": "AP-021",
+      "label": "Тонкие entry points",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Тонкие entry points",
+      "sourceOrder": 16,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "entrypoints",
+        "thin-adapters"
+      ],
+      "path": "rules/modularity/AP-021.md"
+    },
+    {
+      "id": "AP-022",
+      "label": "Typed errors и явная обработка исключений",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Typed errors и явная обработка исключений",
+      "sourceOrder": 17,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "typed-errors",
+        "causality"
+      ],
+      "path": "rules/contracts/AP-022.md"
+    },
+    {
+      "id": "AP-023",
+      "label": "Async дисциплина и no floating promises",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Async дисциплина и no floating promises",
+      "sourceOrder": 21,
+      "sourceSection": "Надежность, безопасность, наблюдаемость",
+      "module": "reliability",
+      "status": "active",
+      "applicability": [
+        "async-runtime"
+      ],
+      "facets": [
+        "async",
+        "promises"
+      ],
+      "path": "rules/reliability/AP-023.md"
+    },
+    {
+      "id": "AP-024",
+      "label": "Наблюдаемость и защита чувствительных данных",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Наблюдаемость и защита чувствительных данных",
+      "sourceOrder": 22,
+      "sourceSection": "Надежность, безопасность, наблюдаемость",
+      "module": "operations",
+      "status": "active",
+      "applicability": [
+        "runtime",
+        "configuration"
+      ],
+      "facets": [
+        "logging",
+        "observability",
+        "privacy"
+      ],
+      "path": "rules/operations/AP-024.md"
+    },
+    {
+      "id": "AP-025",
+      "label": "Дисциплина импортов",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Дисциплина импортов",
+      "sourceOrder": 7,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "imports",
+        "cycles"
+      ],
+      "path": "rules/modularity/AP-025.md"
+    },
+    {
+      "id": "AP-026",
+      "label": "API-контракты и DTO границы",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "API-контракты и DTO границы",
+      "sourceOrder": 18,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "dto",
+        "api",
+        "contracts"
+      ],
+      "path": "rules/contracts/AP-026.md"
+    },
+    {
+      "id": "AP-027",
+      "label": "Конфигурация и окружение (fail-fast)",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Конфигурация и окружение (fail-fast)",
+      "sourceOrder": 19,
+      "sourceSection": "Границы, контракты и данные",
+      "module": "operations",
+      "status": "active",
+      "applicability": [
+        "runtime",
+        "configuration"
+      ],
+      "facets": [
+        "configuration",
+        "startup",
+        "secrets"
+      ],
+      "path": "rules/operations/AP-027.md"
+    },
+    {
+      "id": "AP-028",
+      "label": "Стратегия тестирования и детерминизм",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Стратегия тестирования и детерминизм",
+      "sourceOrder": 23,
+      "sourceSection": "Надежность, безопасность, наблюдаемость",
+      "module": "verification",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "testing",
+        "determinism"
+      ],
+      "path": "rules/verification/AP-028.md"
+    },
+    {
+      "id": "AP-029",
+      "label": "TypeScript strictness",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "TypeScript strictness (если стек на TS)",
+      "sourceOrder": 24,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "typescript"
+      ],
+      "facets": [
+        "typescript",
+        "runtime-validation"
+      ],
+      "path": "rules/stack/AP-029.md"
+    },
+    {
+      "id": "AP-030",
+      "label": "Зарезервировано",
+      "priority": "reserved",
+      "minStage": "n/a",
+      "title": "Зарезервировано",
+      "sourceOrder": 31,
+      "sourceSection": "Зарезервированные идентификаторы",
+      "module": "reserved",
+      "status": "reserved",
+      "applicability": [],
+      "facets": [],
+      "path": "rules/reserved/AP-030.md"
+    },
+    {
+      "id": "AP-031",
+      "label": "Зарезервировано",
+      "priority": "reserved",
+      "minStage": "n/a",
+      "title": "Зарезервировано",
+      "sourceOrder": 32,
+      "sourceSection": "Зарезервированные идентификаторы",
+      "module": "reserved",
+      "status": "reserved",
+      "applicability": [],
+      "facets": [],
+      "path": "rules/reserved/AP-031.md"
+    },
+    {
+      "id": "AP-032",
+      "label": "Command/Query Separation",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Command/Query Separation",
+      "sourceOrder": 33,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "commands",
+        "queries"
+      ],
+      "path": "rules/contracts/AP-032.md"
+    },
+    {
+      "id": "AP-033",
+      "label": "Целостность данных и атомарность команд на уровне БД",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Целостность данных и атомарность команд на уровне БД",
+      "sourceOrder": 34,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "persistence",
+        "data"
+      ],
+      "facets": [
+        "atomicity",
+        "transactions",
+        "constraints"
+      ],
+      "path": "rules/data/AP-033.md"
+    },
+    {
+      "id": "AP-034",
+      "label": "Явная стратегия конкурентного доступа",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Явная стратегия конкурентного доступа",
+      "sourceOrder": 35,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "persistence",
+        "data"
+      ],
+      "facets": [
+        "concurrency",
+        "race-conditions"
+      ],
+      "path": "rules/data/AP-034.md"
+    },
+    {
+      "id": "AP-035",
+      "label": "Идемпотентность внешне повторяемых команд",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Идемпотентность внешне повторяемых команд",
+      "sourceOrder": 36,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "reliability",
+      "status": "active",
+      "applicability": [
+        "retryable-command"
+      ],
+      "facets": [
+        "idempotency",
+        "retries"
+      ],
+      "path": "rules/reliability/AP-035.md"
+    },
+    {
+      "id": "AP-036",
+      "label": "Зарезервировано",
+      "priority": "reserved",
+      "minStage": "n/a",
+      "title": "Зарезервировано",
+      "sourceOrder": 37,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "reserved",
+      "status": "reserved",
+      "applicability": [],
+      "facets": [],
+      "path": "rules/reserved/AP-036.md"
+    },
+    {
+      "id": "AP-037",
+      "label": "Audit log для security и значимых действий",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Audit log для security и значимых бизнес-действий",
+      "sourceOrder": 38,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "significant-actions"
+      ],
+      "facets": [
+        "audit",
+        "security"
+      ],
+      "path": "rules/security/AP-037.md"
+    },
+    {
+      "id": "AP-038",
+      "label": "Сквозной контекст запроса и async job traceability",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Сквозной контекст запроса и async job traceability",
+      "sourceOrder": 39,
+      "sourceSection": "Дополнительные baseline-правила для command-side consistency",
+      "module": "operations",
+      "status": "active",
+      "applicability": [
+        "request",
+        "job"
+      ],
+      "facets": [
+        "traceability",
+        "correlation",
+        "jobs"
+      ],
+      "path": "rules/operations/AP-038.md"
+    },
+    {
+      "id": "AP-039",
+      "label": "Auth boundary и доверенная идентичность",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Auth boundary и доверенная идентичность",
+      "sourceOrder": 40,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "authentication",
+        "identity"
+      ],
+      "path": "rules/security/AP-039.md"
+    },
+    {
+      "id": "AP-040",
+      "label": "Авторизация на каждом защищенном use-case",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Авторизация на каждом защищенном use-case",
+      "sourceOrder": 41,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "authorization",
+        "use-cases"
+      ],
+      "path": "rules/security/AP-040.md"
+    },
+    {
+      "id": "AP-041",
+      "label": "Object-level access и tenant isolation",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Object-level access и tenant isolation",
+      "sourceOrder": 42,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "owner-or-tenant-scoped-resource"
+      ],
+      "facets": [
+        "tenancy",
+        "object-access"
+      ],
+      "path": "rules/security/AP-041.md"
+    },
+    {
+      "id": "AP-042",
+      "label": "Секреты и доверенная конфигурация",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Секреты и доверенная конфигурация",
+      "sourceOrder": 43,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "secrets",
+        "configuration"
+      ],
+      "path": "rules/security/AP-042.md"
+    },
+    {
+      "id": "AP-043",
+      "label": "Безопасная обработка входа, файлов и webhook-ов",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Безопасная обработка входа, файлов и webhook-ов",
+      "sourceOrder": 44,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "input-validation",
+        "uploads",
+        "webhooks"
+      ],
+      "path": "rules/security/AP-043.md"
+    },
+    {
+      "id": "AP-044",
+      "label": "Безопасные исходящие вызовы и внешние интеграции",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Безопасные исходящие вызовы и внешние интеграции",
+      "sourceOrder": 45,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "outbound",
+        "ssrf",
+        "timeouts"
+      ],
+      "path": "rules/security/AP-044.md"
+    },
+    {
+      "id": "AP-045",
+      "label": "Защита от злоупотреблений и resource exhaustion",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Защита от злоупотреблений и resource exhaustion",
+      "sourceOrder": 46,
+      "sourceSection": "Безопасность и злоупотребления",
+      "module": "security",
+      "status": "active",
+      "applicability": [
+        "trust-boundary",
+        "external-input"
+      ],
+      "facets": [
+        "abuse",
+        "cost",
+        "rate-limits"
+      ],
+      "path": "rules/security/AP-045.md"
+    },
+    {
+      "id": "AP-046",
+      "label": "Эволюция контрактов и схем без breaking по умолчанию",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Эволюция контрактов и схем без ломающих изменений по умолчанию",
+      "sourceOrder": 47,
+      "sourceSection": "Данные и интеграции",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "compatibility",
+        "migration"
+      ],
+      "path": "rules/contracts/AP-046.md"
+    },
+    {
+      "id": "AP-047",
+      "label": "Надежные side effects после изменения состояния",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Надежные side effects после изменения состояния",
+      "sourceOrder": 48,
+      "sourceSection": "Данные и интеграции",
+      "module": "reliability",
+      "status": "active",
+      "applicability": [
+        "state-change",
+        "external-side-effect"
+      ],
+      "facets": [
+        "outbox",
+        "side-effects"
+      ],
+      "path": "rules/reliability/AP-047.md"
+    },
+    {
+      "id": "AP-048",
+      "label": "Явное соответствие внутренних и внешних идентификаторов",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Явное соответствие внутренних и внешних идентификаторов",
+      "sourceOrder": 49,
+      "sourceSection": "Данные и интеграции",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "external-integration"
+      ],
+      "facets": [
+        "integration",
+        "identity"
+      ],
+      "path": "rules/contracts/AP-048.md"
+    },
+    {
+      "id": "AP-049",
+      "label": "Явная семантика удаления, архивации и историчности",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Явная семантика удаления, архивации и историчности",
+      "sourceOrder": 50,
+      "sourceSection": "Данные и интеграции",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "persistence",
+        "data"
+      ],
+      "facets": [
+        "retention",
+        "deletion",
+        "archive"
+      ],
+      "path": "rules/data/AP-049.md"
+    },
+    {
+      "id": "AP-050",
+      "label": "Справочные данные, статусы и перечисления как контракты",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Справочные данные, статусы и перечисления как управляемые контракты",
+      "sourceOrder": 51,
+      "sourceSection": "Данные и интеграции",
+      "module": "contracts",
+      "status": "active",
+      "applicability": [
+        "api",
+        "cli",
+        "integration"
+      ],
+      "facets": [
+        "reference-data",
+        "state-transitions"
+      ],
+      "path": "rules/contracts/AP-050.md"
+    },
+    {
+      "id": "AP-051",
+      "label": "Frontend feature boundaries",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Frontend feature boundaries и separation of concerns",
+      "sourceOrder": 52,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "frontend",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "features",
+        "boundaries"
+      ],
+      "path": "rules/frontend/AP-051.md"
+    },
+    {
+      "id": "AP-052",
+      "label": "Разделение client/server/form state",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Явное разделение client state, server state и form state",
+      "sourceOrder": 53,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "frontend",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "state",
+        "cache",
+        "forms"
+      ],
+      "path": "rules/frontend/AP-052.md"
+    },
+    {
+      "id": "AP-053",
+      "label": "React component boundaries и rendering discipline",
+      "priority": "guideline",
+      "minStage": "prod",
+      "title": "React component boundaries и rendering discipline",
+      "sourceOrder": 54,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "frontend",
+      "status": "active",
+      "applicability": [
+        "react"
+      ],
+      "facets": [
+        "react",
+        "rendering",
+        "hooks"
+      ],
+      "path": "rules/frontend/AP-053.md"
+    },
+    {
+      "id": "AP-054",
+      "label": "Устойчивые UI-состояния, доступность и деградация",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Устойчивые UI-состояния, доступность и деградация интерфейса",
+      "sourceOrder": 55,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "frontend",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "ui-states",
+        "accessibility"
+      ],
+      "path": "rules/frontend/AP-054.md"
+    },
+    {
+      "id": "AP-055",
+      "label": "Frontend performance: caching, lazy loading, hot paths",
+      "priority": "baseline",
+      "minStage": "scale",
+      "title": "Frontend performance: caching, lazy loading и hot paths",
+      "sourceOrder": 56,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "frontend",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "performance",
+        "cache",
+        "waterfalls"
+      ],
+      "path": "rules/frontend/AP-055.md"
+    },
+    {
+      "id": "AP-056",
+      "label": "Риск-ориентированная стратегия тестирования",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Риск-ориентированная стратегия тестирования по слоям",
+      "sourceOrder": 60,
+      "sourceSection": "Тестирование и качество",
+      "module": "verification",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "testing",
+        "risk"
+      ],
+      "path": "rules/verification/AP-056.md"
+    },
+    {
+      "id": "AP-057",
+      "label": "Детерминированные тестовые данные и anti-flake",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Детерминированные тестовые данные и контроль flaky behavior",
+      "sourceOrder": 61,
+      "sourceSection": "Тестирование и качество",
+      "module": "verification",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "determinism",
+        "flaky-tests"
+      ],
+      "path": "rules/verification/AP-057.md"
+    },
+    {
+      "id": "AP-058",
+      "label": "Feature flags как управляемая граница rollout",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Feature flags как управляемая граница rollout",
+      "sourceOrder": 62,
+      "sourceSection": "Эксплуатация и rollout",
+      "module": "operations",
+      "status": "active",
+      "applicability": [
+        "rollout"
+      ],
+      "facets": [
+        "feature-flags",
+        "rollout"
+      ],
+      "path": "rules/operations/AP-058.md"
+    },
+    {
+      "id": "AP-059",
+      "label": "Health checks, readiness и деградация зависимостей",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Health checks, readiness и деградация зависимостей",
+      "sourceOrder": 63,
+      "sourceSection": "Эксплуатация и rollout",
+      "module": "reliability",
+      "status": "active",
+      "applicability": [
+        "service"
+      ],
+      "facets": [
+        "health",
+        "readiness",
+        "degradation"
+      ],
+      "path": "rules/reliability/AP-059.md"
+    },
+    {
+      "id": "AP-060",
+      "label": "Индексы следуют за реальными query patterns",
+      "priority": "baseline",
+      "minStage": "scale",
+      "title": "Индексы следуют за реальными query patterns",
+      "sourceOrder": 64,
+      "sourceSection": "База данных и производительность запросов",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "database"
+      ],
+      "facets": [
+        "indexes",
+        "queries",
+        "cost"
+      ],
+      "path": "rules/data/AP-060.md"
+    },
+    {
+      "id": "AP-061",
+      "label": "Безопасные production migrations",
+      "priority": "critical",
+      "minStage": "prod",
+      "title": "Безопасные production migrations",
+      "sourceOrder": 65,
+      "sourceSection": "База данных и производительность запросов",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "production-persistence"
+      ],
+      "facets": [
+        "migrations",
+        "locks"
+      ],
+      "path": "rules/data/AP-061.md"
+    },
+    {
+      "id": "AP-062",
+      "label": "Postgres guardrails для OLTP-нагрузки",
+      "priority": "baseline",
+      "minStage": "scale",
+      "title": "Postgres guardrails для OLTP-нагрузки",
+      "sourceOrder": 66,
+      "sourceSection": "База данных и производительность запросов",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "postgres",
+        "persistence"
+      ],
+      "facets": [
+        "postgres",
+        "oltp"
+      ],
+      "path": "rules/data/AP-062.md"
+    },
+    {
+      "id": "AP-063",
+      "label": "Базовый frontend stack для веб-приложений",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Базовый frontend stack для веб-приложений",
+      "sourceOrder": 25,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "web-ui"
+      ],
+      "facets": [
+        "react",
+        "web-stack"
+      ],
+      "path": "rules/stack/AP-063.md"
+    },
+    {
+      "id": "AP-064",
+      "label": "shadcn/ui как базовый слой дизайн-системы",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "shadcn/ui как базовый слой дизайн-системы",
+      "sourceOrder": 26,
+      "sourceSection": "Условные правила по стеку",
+      "module": "design-system",
+      "status": "active",
+      "applicability": [
+        "web-ui",
+        "shadcn"
+      ],
+      "facets": [
+        "shadcn",
+        "components"
+      ],
+      "path": "rules/design-system/AP-064.md"
+    },
+    {
+      "id": "AP-065",
+      "label": "Next.js как дефолт для админок",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Next.js как дефолт для админок",
+      "sourceOrder": 27,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "admin-ui"
+      ],
+      "facets": [
+        "nextjs",
+        "admin"
+      ],
+      "path": "rules/stack/AP-065.md"
+    },
+    {
+      "id": "AP-066",
+      "label": "TypeScript как обязательный язык frontend и Node.js backend",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "TypeScript как обязательный язык frontend и Node.js backend",
+      "sourceOrder": 28,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "web-ui",
+        "node"
+      ],
+      "facets": [
+        "typescript",
+        "language"
+      ],
+      "path": "rules/stack/AP-066.md"
+    },
+    {
+      "id": "AP-067",
+      "label": "Drizzle и dotenv/env loading baseline",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Drizzle и dotenv как дефолтный baseline для Node.js data/config слоя",
+      "sourceOrder": 29,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "node",
+        "sql",
+        "configuration"
+      ],
+      "facets": [
+        "drizzle",
+        "dotenv",
+        "node"
+      ],
+      "path": "rules/stack/AP-067.md"
+    },
+    {
+      "id": "AP-068",
+      "label": "Дизайн-система как token-driven foundation",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Дизайн-система как token-driven foundation",
+      "sourceOrder": 57,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "design-system",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "tokens",
+        "components"
+      ],
+      "path": "rules/design-system/AP-068.md"
+    },
+    {
+      "id": "AP-069",
+      "label": "Базовая доступность интерактивных интерфейсов",
+      "priority": "baseline",
+      "minStage": "prod",
+      "title": "Базовая доступность интерактивных интерфейсов",
+      "sourceOrder": 58,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "design-system",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "accessibility",
+        "keyboard"
+      ],
+      "path": "rules/design-system/AP-069.md"
+    },
+    {
+      "id": "AP-070",
+      "label": "Motion preferences и предсказуемая анимация",
+      "priority": "guideline",
+      "minStage": "prod",
+      "title": "Уважение к motion preferences и предсказуемая анимация",
+      "sourceOrder": 59,
+      "sourceSection": "Frontend и клиентское приложение",
+      "module": "design-system",
+      "status": "active",
+      "applicability": [
+        "ui"
+      ],
+      "facets": [
+        "motion",
+        "accessibility"
+      ],
+      "path": "rules/design-system/AP-070.md"
+    },
+    {
+      "id": "AP-071",
+      "label": "Node.js как дефолтный backend runtime",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Node.js как дефолтный backend runtime",
+      "sourceOrder": 30,
+      "sourceSection": "Условные правила по стеку",
+      "module": "stack",
+      "status": "active",
+      "applicability": [
+        "backend"
+      ],
+      "facets": [
+        "node",
+        "runtime"
+      ],
+      "path": "rules/stack/AP-071.md"
+    },
+    {
+      "id": "AP-072",
+      "label": "Доменные спецификации и сущности вместо процедурных switch/case",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Доменные спецификации и сущности вместо процедурных switch/case диспетчеров",
+      "sourceOrder": 8,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "specification",
+        "strategy",
+        "variation"
+      ],
+      "path": "rules/modularity/AP-072.md"
+    },
+    {
+      "id": "AP-073",
+      "label": "Разделение декларации сущностей от конфигурирования и использования",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Разделение декларации сущностей от конфигурирования и использования",
+      "sourceOrder": 9,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "composition-root",
+        "configuration",
+        "registry"
+      ],
+      "path": "rules/modularity/AP-073.md"
+    },
+    {
+      "id": "AP-074",
+      "label": "Запрет глобального состояния и скрытых синглтонов (Explicit DI)",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Запрет мутабельного глобального состояния и скрытых синглтонов (Explicit Dependency Injection)",
+      "sourceOrder": 10,
+      "sourceSection": "Структурные паттерны",
+      "module": "modularity",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "dependency-injection",
+        "state",
+        "dip"
+      ],
+      "path": "rules/modularity/AP-074.md"
+    },
+    {
+      "id": "AP-075",
+      "label": "Walking Skeleton (Сквозной вертикальный срез до расширения)",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "The Walking Skeleton Invariant (Сквозной вертикальный срез до горизонтального расширения)",
+      "sourceOrder": 11,
+      "sourceSection": "Структурные паттерны",
+      "module": "verification",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "walking-skeleton",
+        "e2e"
+      ],
+      "path": "rules/verification/AP-075.md"
+    },
+    {
+      "id": "AP-076",
+      "label": "Полнота реализации и целостность ассертов (Anti-Hollow)",
+      "priority": "critical",
+      "minStage": "mvp",
+      "title": "Полнота реализации и целостность утверждений (Assertion Integrity & Anti-Hollow Abstraction)",
+      "sourceOrder": 12,
+      "sourceSection": "Структурные паттерны",
+      "module": "verification",
+      "status": "active",
+      "applicability": [
+        "cross-cutting"
+      ],
+      "facets": [
+        "anti-hollow",
+        "assertions",
+        "behavior"
+      ],
+      "path": "rules/verification/AP-076.md"
+    },
+    {
+      "id": "AP-077",
+      "label": "Бюджет сетевых обращений к persistence",
+      "priority": "baseline",
+      "minStage": "mvp",
+      "title": "Бюджет сетевых обращений к persistence",
+      "sourceOrder": 67,
+      "sourceSection": "База данных и производительность запросов",
+      "module": "data",
+      "status": "active",
+      "applicability": [
+        "networked-persistence"
+      ],
+      "facets": [
+        "persistence",
+        "round-trips",
+        "cost"
+      ],
+      "path": "rules/data/AP-077.md"
+    }
+  ]
+}

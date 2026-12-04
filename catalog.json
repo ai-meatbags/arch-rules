@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "policy": "policy.md",
+  "index": "index.json",
+  "navigation": "arch-rules.md",
+  "firstIssued": 10,
+  "lastIssued": 77,
+  "reservedIds": [
+    "AP-030",
+    "AP-031",
+    "AP-036"
+  ],
+  "modules": [
+    {
+      "id": "modularity",
+      "path": "rules/modularity"
+    },
+    {
+      "id": "contracts",
+      "path": "rules/contracts"
+    },
+    {
+      "id": "data",
+      "path": "rules/data"
+    },
+    {
+      "id": "reliability",
+      "path": "rules/reliability"
+    },
+    {
+      "id": "security",
+      "path": "rules/security"
+    },
+    {
+      "id": "operations",
+      "path": "rules/operations"
+    },
+    {
+      "id": "frontend",
+      "path": "rules/frontend"
+    },
+    {
+      "id": "design-system",
+      "path": "rules/design-system"
+    },
+    {
+      "id": "verification",
+      "path": "rules/verification"
+    },
+    {
+      "id": "stack",
+      "path": "rules/stack"
+    },
+    {
+      "id": "reserved",
+      "path": "rules/reserved"
+    }
+  ]
+}
