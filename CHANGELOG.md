@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-05
+
+- Correct validation fixtures to support actual future archive lifecycle and new IDs; add explicit previous-revision identity and archived-body parity check (`check --previous directory`). No normative rule changes.
+
 ## 1.0.0 — 2026-12-05
 
 - First explicit version of the modular catalog. All 65 active and 3 reserved AP bodies, original titles, priority and lifecycle thresholds preserved exactly.
