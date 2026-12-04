@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2026-12-05
+
+- Clarify six discovery hints so rules can be found when implementing or reviewing an existing technology, test, or entrypoint, as well as choosing it. Normative bodies and obligations unchanged.
+
 ## 1.1.0 — 2026-12-05
 
 - Add descriptive `kind` and situation-based `appliesWhen` to every active AP. Existing module ownership, paths, priorities, stage thresholds, IDs and complete rule bodies unchanged. Generated index carries the new metadata; schema 1 extended compatibly. Clarify selector reporting and separate lifecycle from workflow phases. No new runtime or policy engine.

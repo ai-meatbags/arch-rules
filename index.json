@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "policy": "policy.md",
   "modules": [
     {
@@ -465,7 +465,7 @@
         "determinism"
       ],
       "kind": "verification-practice",
-      "appliesWhen": "Определяется стратегия тестирования core, интеграционных границ и воспроизводимости тестов.",
+      "appliesWhen": "Определяются или изменяются проверки core, интеграционных границ и детерминизм тестов при разработке или ревью.",
       "path": "rules/verification/AP-028.md"
     },
     {
@@ -661,7 +661,7 @@
         "jobs"
       ],
       "kind": "principle",
-      "appliesWhen": "Запрос или фоновая операция проходит через несколько границ, очередей, webhook-ов либо async jobs.",
+      "appliesWhen": "Создаётся или меняется entry point, request/job, webhook, background task либо передача корреляционного контекста между границами.",
       "path": "rules/operations/AP-038.md"
     },
     {
@@ -1208,7 +1208,7 @@
         "web-stack"
       ],
       "kind": "technology-preference",
-      "appliesWhen": "Выбирается или изменяется базовый стек веб-клиента, маршрутизация, server state, формы, validation или UI state.",
+      "appliesWhen": "Выбирается базовый стек веб-клиента или реализуется маршрутизация, server state, формы, validation либо глобальный UI state в применимой области.",
       "path": "rules/stack/AP-063.md"
     },
     {
@@ -1230,7 +1230,7 @@
         "components"
       ],
       "kind": "technology-preference",
-      "appliesWhen": "Выбирается или изменяется базовый слой компонентов веб-интерфейса и его интеграция с дизайн-системой.",
+      "appliesWhen": "Выбирается базовый UI-слой или создаются и меняются primitives, составные веб-компоненты, variants и интеграция с дизайн-системой.",
       "path": "rules/design-system/AP-064.md"
     },
     {
@@ -1273,7 +1273,7 @@
         "language"
       ],
       "kind": "technology-preference",
-      "appliesWhen": "Выбирается язык frontend либо Node.js backend application code; проектируются shared contracts.",
+      "appliesWhen": "Выбирается язык или пишется application code frontend и Node.js backend, включая shared contracts и обоснованные исключения.",
       "path": "rules/stack/AP-066.md"
     },
     {
@@ -1297,7 +1297,7 @@
         "node"
       ],
       "kind": "technology-preference",
-      "appliesWhen": "Выбирается SQL/data layer Node.js backend либо способ загрузки и валидации окружения в Node.js.",
+      "appliesWhen": "Проектируется или меняется SQL/data layer Node.js backend либо загрузка и валидация окружения в Node.js.",
       "path": "rules/stack/AP-067.md"
     },
     {
