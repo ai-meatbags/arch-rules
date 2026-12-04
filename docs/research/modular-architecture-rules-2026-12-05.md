@@ -95,3 +95,7 @@ Proposed first tracked version 1.0.0 if no previous version metadata/release con
 - Optional fitness functions: project-specific tests for AP-020 import boundary, AP-075 real walking skeleton and AP-076 behavior. No central checker that claims all AP pass from text.
 
 Counterargument: 65 files cause retrieval overhead for Git-only agents, and schema generation costs maintenance. Simpler alternative is 10 section files with a compact generated locator; test both on same cold-agent scenarios. Recommended rule-level canonical files and one generated compact index; batch reads or derived section view only if actual retrieval cost warrants. No normative restructuring or implementation performed in this research checkpoint. Next action: bounded walking skeleton to prove rule extraction and routing before full migration.
+
+
+## Identity invariant refinement
+The [revised rule review](rule-review-2026-12-05.md#re-review-permanent-ap-identity-and-full-archival-retention--2026-12-05) supersedes any tombstone-only retirement proposal. Preserve full archived bodies and all AP identities; first migration is parity-only, then separate semantic archival slices. Stable rule path and generated old entry navigation; all 68 IDs resolve. Archive-aware acceptance and actual consumer migration are required.
