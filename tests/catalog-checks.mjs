@@ -9,6 +9,7 @@ export function testCatalog(root,version,records,index,source){
  const archived=change(candidate,{status:"archived",archivedIn:"2.0.0",archiveReason:"fixture only",supersededBy:[successor]}),arc=compose(root,version,archived);
  if(source)check("full 68 ID body and metadata parity",()=>ensure(compareLegacy(index,records,source)===68,"parity"));
  check("all issued and reserved IDs",()=>ensure(index.rules.length===root.lastIssued-root.firstIssued+1&&index.rules.filter(r=>r.status==="reserved").length===root.reservedIds.length,"count"));
+ if(Number(version.split(".")[0])===1&&Number(version.split(".")[1])>=1)check("semantic discovery metadata on active rules",()=>ensure(active.every(r=>["principle","technology-preference","technology-practice","verification-practice"].includes(r.kind)&&typeof r.appliesWhen==="string"&&r.appliesWhen.trim()),"semantic metadata"));
  check("all issued heading anchors",()=>ensure(records.every(r=>renderNavigation(index).includes("### "+r.meta.id+" — "+r.meta.title+"\n")),"anchor"));
  check("real selected body",()=>ensure(records.find(r=>r.path===resolve(index,successor).path).body.includes("**Требование"),"body"));
  check("reserved lookup",()=>ensure(resolve(index,"AP-030").status==="reserved","reserved"));

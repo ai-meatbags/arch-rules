@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 — 2026-12-05
+
+- Add descriptive `kind` and situation-based `appliesWhen` to every active AP. Existing module ownership, paths, priorities, stage thresholds, IDs and complete rule bodies unchanged. Generated index carries the new metadata; schema 1 extended compatibly. Clarify selector reporting and separate lifecycle from workflow phases. No new runtime or policy engine.
+
 ## 1.0.1 — 2026-12-05
 
 - Correct validation fixtures to support actual future archive lifecycle and new IDs; add explicit previous-revision identity and archived-body parity check (`check --previous directory`). No normative rule changes.

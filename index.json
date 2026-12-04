@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.1",
+  "version": "1.1.0",
   "policy": "policy.md",
   "modules": [
     {
@@ -67,6 +67,8 @@
         "adapters",
         "topology"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируется модульное приложение или изменяется граница бизнес-логики с инфраструктурой, доставкой и интеграциями.",
       "path": "rules/modularity/AP-010.md"
     },
     {
@@ -86,6 +88,8 @@
         "cohesion",
         "coupling"
       ],
+      "kind": "principle",
+      "appliesWhen": "Выделяется или изменяется ответственность модуля, его публичный контракт или зависимости от других модулей.",
       "path": "rules/modularity/AP-011.md"
     },
     {
@@ -108,6 +112,8 @@
         "fail-fast",
         "errors"
       ],
+      "kind": "principle",
+      "appliesWhen": "Операция принимает входные данные, проверяет обязательные предпосылки или возвращает ошибки вызывающей стороне.",
       "path": "rules/contracts/AP-012.md"
     },
     {
@@ -127,6 +133,8 @@
         "user-data",
         "integrity"
       ],
+      "kind": "principle",
+      "appliesWhen": "Операция читает, изменяет или использует обязательные пользовательские атрибуты и идентификаторы.",
       "path": "rules/data/AP-013.md"
     },
     {
@@ -147,6 +155,8 @@
         "dip",
         "srp"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируются или изменяются модули, классы и точки расширения; оценивается локальность изменений.",
       "path": "rules/modularity/AP-014.md"
     },
     {
@@ -167,6 +177,8 @@
         "yagni",
         "dry"
       ],
+      "kind": "principle",
+      "appliesWhen": "Выбирается решение, вводится абстракция, повторно используется логика или предлагается инфраструктура на будущее.",
       "path": "rules/modularity/AP-015.md"
     },
     {
@@ -187,6 +199,8 @@
         "authorization",
         "trust-boundary"
       ],
+      "kind": "principle",
+      "appliesWhen": "Защищённое действие доступно через UI, API, job, webhook либо другую границу фактического исполнения.",
       "path": "rules/security/AP-016.md"
     },
     {
@@ -208,6 +222,8 @@
         "redaction",
         "exports"
       ],
+      "kind": "principle",
+      "appliesWhen": "Данные выходят наружу в DTO, события, диагностические записи или иной экспорт, включая чувствительные поля.",
       "path": "rules/security/AP-017.md"
     },
     {
@@ -227,6 +243,8 @@
         "clarity",
         "responsibility"
       ],
+      "kind": "principle",
+      "appliesWhen": "Изменяется код или распределяется ответственность; важно сохранить понятность и локальность изменений.",
       "path": "rules/modularity/AP-018.md"
     },
     {
@@ -246,6 +264,8 @@
         "decomposition",
         "complexity"
       ],
+      "kind": "principle",
+      "appliesWhen": "Растёт сложность файла, функции или модуля; решается вопрос смысловой декомпозиции.",
       "path": "rules/modularity/AP-019.md"
     },
     {
@@ -267,6 +287,8 @@
         "ports-and-adapters",
         "boundaries"
       ],
+      "kind": "principle",
+      "appliesWhen": "Меняется use-case, доменная граница, зависимость от инфраструктуры или composition root.",
       "path": "rules/modularity/AP-020.md"
     },
     {
@@ -286,6 +308,8 @@
         "entrypoints",
         "thin-adapters"
       ],
+      "kind": "principle",
+      "appliesWhen": "Создаётся или изменяется публичная точка входа: handler, CLI, MCP tool, job либо другой адаптер доставки.",
       "path": "rules/modularity/AP-021.md"
     },
     {
@@ -307,6 +331,8 @@
         "typed-errors",
         "causality"
       ],
+      "kind": "principle",
+      "appliesWhen": "Операция может завершиться ошибкой; проектируются типизированные ошибки, обработка исключений или их отображение наружу.",
       "path": "rules/contracts/AP-022.md"
     },
     {
@@ -326,6 +352,8 @@
         "async",
         "promises"
       ],
+      "kind": "technology-practice",
+      "appliesWhen": "Используются Promise, асинхронные операции, fire-and-forget либо best-effort выполнение.",
       "path": "rules/reliability/AP-023.md"
     },
     {
@@ -347,6 +375,8 @@
         "observability",
         "privacy"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируются или изменяются диагностические логи, runtime-наблюдаемость и конфигурация логирования.",
       "path": "rules/operations/AP-024.md"
     },
     {
@@ -366,6 +396,8 @@
         "imports",
         "cycles"
       ],
+      "kind": "principle",
+      "appliesWhen": "Меняются импорты, зависимости модулей или публичные export boundaries.",
       "path": "rules/modularity/AP-025.md"
     },
     {
@@ -388,6 +420,8 @@
         "api",
         "contracts"
       ],
+      "kind": "principle",
+      "appliesWhen": "Создаётся или меняется публичный API, DTO, response model либо mapping между внешним контрактом и хранилищем.",
       "path": "rules/contracts/AP-026.md"
     },
     {
@@ -409,6 +443,8 @@
         "startup",
         "secrets"
       ],
+      "kind": "principle",
+      "appliesWhen": "Приложение или процесс получает конфигурацию из окружения и должен валидировать обязательные параметры при запуске.",
       "path": "rules/operations/AP-027.md"
     },
     {
@@ -428,6 +464,8 @@
         "testing",
         "determinism"
       ],
+      "kind": "verification-practice",
+      "appliesWhen": "Определяется стратегия тестирования core, интеграционных границ и воспроизводимости тестов.",
       "path": "rules/verification/AP-028.md"
     },
     {
@@ -447,6 +485,8 @@
         "typescript",
         "runtime-validation"
       ],
+      "kind": "technology-practice",
+      "appliesWhen": "Проект использует TypeScript; изменяются типы, работа с внешними данными либо runtime validation.",
       "path": "rules/stack/AP-029.md"
     },
     {
@@ -496,6 +536,8 @@
         "commands",
         "queries"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируется или меняется путь чтения либо изменения состояния, включая внутренний use-case без публичного API.",
       "path": "rules/contracts/AP-032.md"
     },
     {
@@ -517,6 +559,8 @@
         "transactions",
         "constraints"
       ],
+      "kind": "principle",
+      "appliesWhen": "Бизнес-команда изменяет связанные записи или соблюдает инварианты в базе данных.",
       "path": "rules/data/AP-033.md"
     },
     {
@@ -537,6 +581,8 @@
         "concurrency",
         "race-conditions"
       ],
+      "kind": "principle",
+      "appliesWhen": "Несколько команд, процессов или запросов могут одновременно изменять значимые данные.",
       "path": "rules/data/AP-034.md"
     },
     {
@@ -556,6 +602,8 @@
         "idempotency",
         "retries"
       ],
+      "kind": "principle",
+      "appliesWhen": "Команда может повторно поступить извне, например webhook, retry, повторная доставка или повторный пользовательский вызов.",
       "path": "rules/reliability/AP-035.md"
     },
     {
@@ -589,6 +637,8 @@
         "audit",
         "security"
       ],
+      "kind": "principle",
+      "appliesWhen": "Выполняются значимые бизнес-действия или security-события, требующие отдельного аудита.",
       "path": "rules/security/AP-037.md"
     },
     {
@@ -610,6 +660,8 @@
         "correlation",
         "jobs"
       ],
+      "kind": "principle",
+      "appliesWhen": "Запрос или фоновая операция проходит через несколько границ, очередей, webhook-ов либо async jobs.",
       "path": "rules/operations/AP-038.md"
     },
     {
@@ -630,6 +682,8 @@
         "authentication",
         "identity"
       ],
+      "kind": "principle",
+      "appliesWhen": "Действие зависит от идентичности пользователя, сессии, токена или проверенной подписи внешнего источника.",
       "path": "rules/security/AP-039.md"
     },
     {
@@ -650,6 +704,8 @@
         "authorization",
         "use-cases"
       ],
+      "kind": "principle",
+      "appliesWhen": "Command, query или use-case требует проверки прав на защищённое действие или ресурс.",
       "path": "rules/security/AP-040.md"
     },
     {
@@ -669,6 +725,8 @@
         "tenancy",
         "object-access"
       ],
+      "kind": "principle",
+      "appliesWhen": "Чтение или изменение ресурса зависит от его владельца либо tenant boundary.",
       "path": "rules/security/AP-041.md"
     },
     {
@@ -689,6 +747,8 @@
         "secrets",
         "configuration"
       ],
+      "kind": "principle",
+      "appliesWhen": "Код, локальный процесс или сервис хранит, получает, передаёт или использует секреты и security-sensitive конфигурацию.",
       "path": "rules/security/AP-042.md"
     },
     {
@@ -710,6 +770,8 @@
         "uploads",
         "webhooks"
       ],
+      "kind": "principle",
+      "appliesWhen": "Обрабатываются внешние данные, файлы, webhook-и или mapping входных полей в бизнес-модель.",
       "path": "rules/security/AP-043.md"
     },
     {
@@ -731,6 +793,8 @@
         "ssrf",
         "timeouts"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируются или изменяются исходящие HTTP/API вызовы, адресаты, retry/timeout и экспорт данных внешней стороне.",
       "path": "rules/security/AP-044.md"
     },
     {
@@ -752,6 +816,8 @@
         "cost",
         "rate-limits"
       ],
+      "kind": "principle",
+      "appliesWhen": "Операция подвержена злоупотреблению, повтору, чрезмерной нагрузке, расходу ресурсов или стоимости.",
       "path": "rules/security/AP-045.md"
     },
     {
@@ -773,6 +839,8 @@
         "compatibility",
         "migration"
       ],
+      "kind": "principle",
+      "appliesWhen": "Изменяется публичный контракт или логическая модель данных применимой production-границы; учитываются реально независимые потребители и миграция.",
       "path": "rules/contracts/AP-046.md"
     },
     {
@@ -793,6 +861,8 @@
         "outbox",
         "side-effects"
       ],
+      "kind": "principle",
+      "appliesWhen": "После записи состояния необходим внешний side effect, доставка события или другая работа, которая должна пережить сбой процесса.",
       "path": "rules/reliability/AP-047.md"
     },
     {
@@ -812,6 +882,8 @@
         "integration",
         "identity"
       ],
+      "kind": "principle",
+      "appliesWhen": "Сущности сопоставляются с объектами внешней системы; создаётся или меняется устойчивый linkage идентификаторов.",
       "path": "rules/contracts/AP-048.md"
     },
     {
@@ -833,6 +905,8 @@
         "deletion",
         "archive"
       ],
+      "kind": "principle",
+      "appliesWhen": "Определяется или меняется удаление, архивирование, деактивация, анонимизация либо видимость исторических сущностей.",
       "path": "rules/data/AP-049.md"
     },
     {
@@ -854,6 +928,8 @@
         "reference-data",
         "state-transitions"
       ],
+      "kind": "principle",
+      "appliesWhen": "Вводятся или меняются значимые статусы, enum, reference data либо допустимые переходы, в том числе внутри домена.",
       "path": "rules/contracts/AP-050.md"
     },
     {
@@ -873,6 +949,8 @@
         "features",
         "boundaries"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируется или меняется frontend feature, user flow, shared layer либо граница UI, state и data access.",
       "path": "rules/frontend/AP-051.md"
     },
     {
@@ -893,6 +971,8 @@
         "cache",
         "forms"
       ],
+      "kind": "principle",
+      "appliesWhen": "В интерфейсе используются серверные данные, локальный UI state, формы, кэш либо optimistic updates.",
       "path": "rules/frontend/AP-052.md"
     },
     {
@@ -913,6 +993,8 @@
         "rendering",
         "hooks"
       ],
+      "kind": "technology-practice",
+      "appliesWhen": "React-проект изменяет компоненты, hooks, рендер или размещение side effects.",
       "path": "rules/frontend/AP-053.md"
     },
     {
@@ -932,6 +1014,8 @@
         "ui-states",
         "accessibility"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируется значимый экран или пользовательский сценарий с loading, empty, error, denied, degraded или accessibility состояниями.",
       "path": "rules/frontend/AP-054.md"
     },
     {
@@ -952,6 +1036,8 @@
         "cache",
         "waterfalls"
       ],
+      "kind": "principle",
+      "appliesWhen": "Меняются критичные frontend hot paths, кэширование, загрузка чанков или стоимость рендера.",
       "path": "rules/frontend/AP-055.md"
     },
     {
@@ -971,6 +1057,8 @@
         "testing",
         "risk"
       ],
+      "kind": "verification-practice",
+      "appliesWhen": "Выбирается распределение проверок по рискам, слоям, бизнес-инвариантам, контрактам и ключевым E2E сценариям.",
       "path": "rules/verification/AP-056.md"
     },
     {
@@ -990,6 +1078,8 @@
         "determinism",
         "flaky-tests"
       ],
+      "kind": "verification-practice",
+      "appliesWhen": "Тесты используют время, случайность, сеть, async completion или состояние, влияющее на воспроизводимость.",
       "path": "rules/verification/AP-057.md"
     },
     {
@@ -1009,6 +1099,8 @@
         "feature-flags",
         "rollout"
       ],
+      "kind": "principle",
+      "appliesWhen": "Изменение использует feature flag, rollout либо safety switch; определяется владелец и срок жизни.",
       "path": "rules/operations/AP-058.md"
     },
     {
@@ -1029,6 +1121,8 @@
         "readiness",
         "degradation"
       ],
+      "kind": "principle",
+      "appliesWhen": "Сервис имеет health/readiness проверки, внешние зависимости или допустимую деградацию.",
       "path": "rules/reliability/AP-059.md"
     },
     {
@@ -1049,6 +1143,8 @@
         "queries",
         "cost"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируются запросы к БД, hot queries, индексы либо изменяются фильтры, сортировки и стоимость записи.",
       "path": "rules/data/AP-060.md"
     },
     {
@@ -1068,6 +1164,8 @@
         "migrations",
         "locks"
       ],
+      "kind": "principle",
+      "appliesWhen": "Выполняется production schema migration, backfill или другая операция с блокировками и operational impact.",
       "path": "rules/data/AP-061.md"
     },
     {
@@ -1088,6 +1186,8 @@
         "postgres",
         "oltp"
       ],
+      "kind": "technology-practice",
+      "appliesWhen": "Primary OLTP database — Postgres; проектируются запросы, транзакции, таймауты и эксплуатационные guardrails.",
       "path": "rules/data/AP-062.md"
     },
     {
@@ -1107,6 +1207,8 @@
         "react",
         "web-stack"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Выбирается или изменяется базовый стек веб-клиента, маршрутизация, server state, формы, validation или UI state.",
       "path": "rules/stack/AP-063.md"
     },
     {
@@ -1127,6 +1229,8 @@
         "shadcn",
         "components"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Выбирается или изменяется базовый слой компонентов веб-интерфейса и его интеграция с дизайн-системой.",
       "path": "rules/design-system/AP-064.md"
     },
     {
@@ -1146,6 +1250,8 @@
         "nextjs",
         "admin"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Проектируется новая admin/backoffice веб-поверхность или выбирается её React runtime/framework.",
       "path": "rules/stack/AP-065.md"
     },
     {
@@ -1166,6 +1272,8 @@
         "typescript",
         "language"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Выбирается язык frontend либо Node.js backend application code; проектируются shared contracts.",
       "path": "rules/stack/AP-066.md"
     },
     {
@@ -1188,6 +1296,8 @@
         "dotenv",
         "node"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Выбирается SQL/data layer Node.js backend либо способ загрузки и валидации окружения в Node.js.",
       "path": "rules/stack/AP-067.md"
     },
     {
@@ -1207,6 +1317,8 @@
         "tokens",
         "components"
       ],
+      "kind": "principle",
+      "appliesWhen": "Создаётся или изменяется визуальная система admin/public UI: токены, primitives, components и variants.",
       "path": "rules/design-system/AP-068.md"
     },
     {
@@ -1226,6 +1338,8 @@
         "accessibility",
         "keyboard"
       ],
+      "kind": "principle",
+      "appliesWhen": "Создаются или меняются интерактивные элементы admin/public UI: клавиатура, focus, labels, семантика и состояния.",
       "path": "rules/design-system/AP-069.md"
     },
     {
@@ -1245,6 +1359,8 @@
         "motion",
         "accessibility"
       ],
+      "kind": "principle",
+      "appliesWhen": "В admin/public UI появляются или изменяются анимации, transitions, motion tokens и настройки reduced motion.",
       "path": "rules/design-system/AP-070.md"
     },
     {
@@ -1264,6 +1380,8 @@
         "node",
         "runtime"
       ],
+      "kind": "technology-preference",
+      "appliesWhen": "Выбирается backend runtime при отсутствии явно заданного решения либо проектируется Node.js backend.",
       "path": "rules/stack/AP-071.md"
     },
     {
@@ -1284,6 +1402,8 @@
         "strategy",
         "variation"
       ],
+      "kind": "principle",
+      "appliesWhen": "Проектируется сложная вариативная доменная логика проверок, фильтрации, валидации или гейтов.",
       "path": "rules/modularity/AP-072.md"
     },
     {
@@ -1304,6 +1424,8 @@
         "configuration",
         "registry"
       ],
+      "kind": "principle",
+      "appliesWhen": "Декларации сущностей, спецификаций или интерфейсов связываются с конфигурацией, внешними реализациями и расширяемыми наборами.",
       "path": "rules/modularity/AP-073.md"
     },
     {
@@ -1324,6 +1446,8 @@
         "state",
         "dip"
       ],
+      "kind": "principle",
+      "appliesWhen": "Компонент получает внешние зависимости, IO, изменяемое состояние или заменяемую конфигурацию; проектируется явная DI-композиция.",
       "path": "rules/modularity/AP-074.md"
     },
     {
@@ -1343,6 +1467,8 @@
         "walking-skeleton",
         "e2e"
       ],
+      "kind": "verification-practice",
+      "appliesWhen": "Проектируется новая мультипакетная система, архитектурная миграция или смена базового протокола.",
       "path": "rules/verification/AP-075.md"
     },
     {
@@ -1363,6 +1489,8 @@
         "assertions",
         "behavior"
       ],
+      "kind": "verification-practice",
+      "appliesWhen": "Реализуется команда/use-case, асинхронное выполнение, DI-зависимость или публичная операция; оценивается содержательный результат и доказательства.",
       "path": "rules/verification/AP-076.md"
     },
     {
@@ -1383,6 +1511,8 @@
         "round-trips",
         "cost"
       ],
+      "kind": "principle",
+      "appliesWhen": "Чтение или команда обращается к удалённому persistence; проектируются атомарность, проекция и бюджет сетевых обращений.",
       "path": "rules/data/AP-077.md"
     }
   ]
