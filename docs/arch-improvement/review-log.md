@@ -25,3 +25,8 @@ Scope: owner approved, S5 renewed in [plan](../superpowers/plans/2026-12-05-modu
 - Readback: reconstructed original canonical bodies + published metadata, computed Git blob SHA-1 and compared to actual published tree for all 68/68 rule blobs. Exact original title/body/priority/stage, 65 active and 3 reserved; no actual archives. Generated index/navigation byte-exact. Executed published pure functions in JS tool environment: 28/28 checks on baseline parity; 26/26 on synthetic archival transition of real rule. Version/changelog consistent.
 - Arch Rules Skills 1.0.0 @ 794a6cb3137383ceacbe16838928573181ad0542; Projects Home @ 760ef6754e127de95649017a724870322fa9e6b1 updated canonical pointer and two gitlinks. 7/7 source readback assertions across consumer contracts and pins. Arch Loop 2.0.0 unchanged. No full corpus of external consumer links audited; historical full-body readers need explicit old pin or catalog migration.
 - Native Node CLI on actual checkout NOT_RUN (current host cannot resolve github.com; connector source access succeeds). No independent architecture/product review or cold-agent dispatch; S9 NOT_RUN, full independent acceptance unverified. No numeric token/recall claim. No automated CI or production deployment. No normative archive/profile changes.
+
+
+## Cycle 4 — semantic classification review
+
+[Review](../research/semantic-classification-review-2026-12-05.md). C01–C06: meaningful applicability, topic/kind separation, phase-specific decisions and evidence, selector semantic limits, cross-topic retrieval, outcome evidence. Scope REVIEW_ONLY, Pareto/Musk prioritizes C01/C03. Preserve 68 identities, current modules and rules; no new infrastructure or normative changes. Source-based review, independent acceptance remains unverified.
